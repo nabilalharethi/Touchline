@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Touchline · Football Intelligence</title>
+<meta name="description" content="Explore 769 Bundesliga passing decisions with real tracking data. Play the move, reposition players, and compare the predictions with the recorded result.">
+<link rel="icon" type="image/svg+xml" href="mark.svg"><meta name="theme-color" content="#0c0e12">
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script><script defer src="engine.js"></script><script defer src="clips.js"></script><script defer src="pitch.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap head">
+<a class="logo" href="#board" aria-label="Touchline tactical board"><img src="mark.svg" alt="">Touchline</a>
+<nav aria-label="Main"><a href="#board" data-page="board"><i data-icon="field"></i>Tactical board</a><a href="#library" data-page="library"><i data-icon="grid"></i>Pass library</a><a href="#report" data-page="report"><i data-icon="chart"></i>Model report</a></nav>
+<div class="headtools"><button id="how" class="icon" aria-label="How it works" title="How it works"><i data-icon="help"></i></button><button class="outline" id="export"><i data-icon="save"></i>Export</button></div>
+</div></header>
+<main class="wrap">
+<div id="board">
+ <div class="match">
+  <div><div class="meta"><span>Bundesliga</span><em></em><span>Matchday 34</span><em></em><span>27 May 2023</span></div>
+  <h1>1. FC Köln <span>vs</span> Bayern München</h1></div>
+  <div class="steps"><button class="icon" id="prev" title="Previous pass" aria-label="Previous pass"><i data-icon="left"></i></button><button id="choose" title="Browse passes"><span id="counter"></span><i data-icon="down"></i></button><button class="icon" id="next" aria-label="Next pass" title="Next pass"><i data-icon="right"></i></button></div>
+ </div>
+ <div class="workspace">
+  <section class="pane field" aria-label="Match replay">
+   <div class="toolbar">
+    <div class="modes" role="group" aria-label="Pitch view">
+      <button data-layer="lanes" aria-pressed="true"><i data-icon="path"></i>Pass lanes</button>
+      <button data-layer="map" aria-pressed="false"><i data-icon="map"></i>Target map</button>
+      <button data-layer="runs" aria-pressed="false"><i data-icon="motion"></i>Movement</button>
+    </div>
+    <div class="edit"><button class="icon" id="undo" aria-label="Undo move" title="Undo move" disabled><i data-icon="undo"></i></button><button class="icon" id="reset" aria-label="Restore original positions" title="Restore original positions" disabled><i data-icon="reset"></i></button><button class="icon" id="expand" aria-label="Expand pitch" title="Expand pitch"><i data-icon="expand"></i></button></div>
+   </div>
+   <div class="pitch">
+     <canvas id="field" tabindex="0" role="application" aria-label="Interactive pitch. Tab cycles out of the pitch. Use brackets to cycle players and arrow keys to move the chosen player."></canvas>
+     <div id="tip" hidden></div>
+   </div>
+   <div id="underfield"><div class="legend"><span><i class="sw home"></i>1. FC Köln</span><span><i class="sw away"></i>Bayern München</span><span id="marklabel"><i class="sw ball"></i>Ball</span></div><div class="hint" id="dragHint"><i data-icon="grab"></i>Drag players to test a change</div></div>
+   <div class="controls">
+    <button class="play" id="play" aria-label="Play clip" title="Play clip"><i data-icon="play"></i></button>
+    <span class="time" id="time"></span>
+    <div class="scrub"><input type="range" id="timeline" min="0" max="40" step=".1" value="18" aria-label="Clip timeline"><button id="decision" title="Return to the prediction frame" aria-label="Return to the prediction frame"></button></div>
+    <button id="speed" class="speed" aria-label="Change playback speed">1×</button>
+   </div>
+  </section>
+  <aside class="pane side" aria-label="Model predictions">
+   <div class="sidehead"><h2>Pass analysis</h2><span id="state" class="badge">Pre-pass</span></div>
+   <div class="passer"><div id="shirt"></div><div class="playername"><div class="muted">Passer</div><strong id="carrier"></strong></div><div class="pct"><div class="muted">Completion</div><strong id="chance"></strong></div></div>
+   <div class="ranktop"><h3>Likely receivers</h3><button class="icon" id="explain" aria-label="About receiver scores" title="About receiver scores"><i data-icon="info"></i></button><button id="all" type="button">View all</button></div>
+   <div id="ranking"></div>
+   <div class="choice" id="choice"></div>
+   <button class="probe" id="testLane" hidden></button><div class="end"><div id="answer" role="status" hidden></div><button id="reveal" class="primary"><i data-icon="eye"></i>Reveal actual pass</button></div>
+  </aside>
+ </div>
+ <div class="boardnote"><span id="note">Estimates use positions and movement 0.32 s before the inferred kick.</span><button id="method">How predictions work</button></div>
+ <div id="announce" class="sr" aria-live="polite"></div>
+</div>
+<section id="library" hidden>
+ <div class="pagetop"><div><div class="meta">1. FC Köln vs Bayern München</div><h1>Pass library</h1></div><button class="outline" id="random"><i data-icon="shuffle"></i>Random pass</button></div>
+ <div class="filters"><label><span>Team</span><select id="team"><option value="">Both teams</option><option value="0">Bayern München</option><option value="1">1. FC Köln</option></select></label>
+ <label><span>Period</span><select id="half"><option value="">Both halves</option><option value="1">First half</option><option value="2">Second half</option></select></label>
+ <label><span>Result</span><select id="outcome"><option value="">All outcomes</option><option value="yes">Completed</option><option value="no">Unsuccessful</option><option value="hit">Correct top pick</option><option value="miss">Missed top three</option></select></label>
+ <label><span>Passer</span><input type="search" id="player" autocomplete="off" placeholder="Search by name"></label></div>
+ <div class="listing"><span id="range"></span><div><button class="icon" id="earlier" aria-label="Previous page"><i data-icon="left"></i></button><button class="icon" id="later" aria-label="Next page"><i data-icon="right"></i></button></div></div>
+ <div id="clips"></div>
+</section>
+<section id="report" hidden></section>
+</main>
+<footer class="wrap"><span>Touchline <b> / </b> Nabil Al-Harethi</span><span>Data · Deutsche Fußball Liga (DFL) · <a href="https://doi.org/10.1038/s41597-025-04505-y" rel="noopener" target="_blank">Bassek et al. (2025)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span></footer>
+<dialog id="modal" aria-labelledby="modalHeading"><form method="dialog"><button class="icon" aria-label="Close"><i data-icon="close"></i></button></form><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

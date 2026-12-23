@@ -1,0 +1,124 @@
+{
+  "matches": [
+    {
+      "id": "J03WMX",
+      "clubs": [
+        "FC Bayern München",
+        "1. FC Köln"
+      ],
+      "split": "Test",
+      "open": 861,
+      "aligned": 771,
+      "kept": 769,
+      "completed": 646
+    },
+    {
+      "id": "J03WN1",
+      "clubs": [
+        "Bayer 04 Leverkusen",
+        "VfL Bochum 1848"
+      ],
+      "split": "Train",
+      "open": 609,
+      "aligned": 538,
+      "kept": 35,
+      "completed": 23
+    },
+    {
+      "id": "J03WOH",
+      "clubs": [
+        "SSV Jahn Regensburg",
+        "Fortuna Düsseldorf"
+      ],
+      "split": "Train",
+      "open": 645,
+      "aligned": 573,
+      "kept": 572,
+      "completed": 443
+    },
+    {
+      "id": "J03WOY",
+      "clubs": [
+        "F.C. Hansa Rostock",
+        "Fortuna Düsseldorf"
+      ],
+      "split": "Train",
+      "open": 740,
+      "aligned": 712,
+      "kept": 711,
+      "completed": 537
+    },
+    {
+      "id": "J03WPY",
+      "clubs": [
+        "1. FC Nürnberg",
+        "Fortuna Düsseldorf"
+      ],
+      "split": "Train",
+      "open": 774,
+      "aligned": 649,
+      "kept": 647,
+      "completed": 546
+    },
+    {
+      "id": "J03WQQ",
+      "clubs": [
+        "FC St. Pauli",
+        "Fortuna Düsseldorf"
+      ],
+      "split": "Train",
+      "open": 802,
+      "aligned": 759,
+      "kept": 548,
+      "completed": 464
+    },
+    {
+      "id": "J03WR9",
+      "clubs": [
+        "1. FC Kaiserslautern",
+        "Fortuna Düsseldorf"
+      ],
+      "split": "Validation",
+      "open": 794,
+      "aligned": 701,
+      "kept": 700,
+      "completed": 577
+    }
+  ],
+  "train": 2013,
+  "valid": 577,
+  "receiver": {
+    "n": 646,
+    "first": 407,
+    "three": 579,
+    "top1": 0.6300309597523219,
+    "top3": 0.8962848297213623,
+    "nll": 1.1048270458264433
+  },
+  "nearest": {
+    "n": 646,
+    "first": 180,
+    "three": 436,
+    "top1": 0.2786377708978328,
+    "top3": 0.6749226006191951,
+    "nll": 1.8391385368832345
+  },
+  "linear": {
+    "n": 646,
+    "first": 386,
+    "three": 578,
+    "top1": 0.5975232198142415,
+    "top3": 0.8947368421052632,
+    "nll": 1.153482509926256
+  },
+  "completion": {
+    "n": 769,
+    "base_brier": 0.13588698384482886,
+    "brier": 0.1267962561383316,
+    "train_rate": 0.8010346199761241,
+    "test_rate": 0.8400520156046815
+  },
+  "epoch": 14,
+  "temperature": 1.0250000000000004,
+  "baseline_scale": 10.25
+}
